@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const {store, esc, planDay} = BDN;
+  const {store, esc, planDay, isPlanDayManual} = BDN;
   const d = planDay();
   const t = document.getElementById('today-text'), links = document.getElementById('today-links');
   const KANA_PLAN = {1:'平假名 あ行～な行', 2:'平假名 は行～ん＋濁音・半濁音', 3:'拗音・促音・長音＋片假名 ア～ノ', 4:'片假名 ハ～ン＋外來語特殊音'};
@@ -10,6 +10,7 @@
     let html = `今天是 30 天課表的 <b>第 ${d} 天</b>。`;
     if(d<=4){ html += `今天的假名：${esc(KANA_PLAN[d])}。建議到假名測驗按「課表 Day ${Math.min(d,3)}」預設練一輪。`; }
     else html += '假名複習一輪，再看看下面已經教到的歌詞文法。';
+    html += isPlanDayManual() ? ' <span class="small muted" id="pd-mode">（手動設定，<a href="settings.html">到設定修改</a>）</span>' : ' <span class="small muted" id="pd-mode">（依日期自動計算，<a href="settings.html">可手動調整</a>）</span>';
     t.innerHTML = html;
     links.innerHTML = '<a class="btn" href="kana.html">🔤 假名測驗</a>';
     const ready = SONGS.filter(s=>s.points.some(p=>p.day!==null && p.day<=d));

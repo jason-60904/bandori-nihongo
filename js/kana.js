@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const {store, shuffle, pick, esc, romajiMatches, reaction, planDay} = BDN;
+  const {store, shuffle, pick, esc, romajiMatches, reaction, planDay, isPlanDayManual} = BDN;
   const $ = s => document.querySelector(s);
   const ROWS = window.KANA_ROWS;
 
@@ -22,6 +22,11 @@
   function applyPreset(name){ document.querySelectorAll('input[name=row]').forEach(cb=>{ const r=ROWS.find(x=>x.id===cb.value); cb.checked = PRESETS[name](r); }); }
   document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>applyPreset(b.dataset.preset)));
 
+  (function planHint(){
+    const d = planDay();
+    const sug = d<=1 ? '課表 Day 1（あ〜な）' : d===2 ? 'Day 2（は〜ん＋濁音）' : d===3 ? 'Day 3（拗音）＋片假名' : '全選（平假名＋片假名混合）';
+    $('#plan-hint').innerHTML = `📅 課表第 ${d} 天（${isPlanDayManual()?'手動設定':'依日期'}，<a href="settings.html">修改</a>）→ 建議練：${esc(sug)}`;
+  })();
   function setRadio(name, val){ const el=document.querySelector(`input[name=${name}][value="${val}"]`); if(el) el.checked=true; }
   if(saved){
     document.querySelectorAll('input[name=row]').forEach(cb=>cb.checked = saved.rows.includes(cb.value));

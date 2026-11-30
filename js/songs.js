@@ -1,10 +1,10 @@
 (function(){
   'use strict';
-  const {store, shuffle, esc, reaction, planDay} = BDN;
+  const {store, shuffle, esc, reaction, planDay, isPlanDayManual} = BDN;
   const today = planDay();
   const done = store.get('songsDone', {});
   const list = document.getElementById('song-list');
-  document.getElementById('today-note').textContent = today>=1 ? `今天是課表第 ${today} 天。` : '課表尚未開始。';
+  document.getElementById('today-note').innerHTML = (today>=1 ? `目前是課表第 ${today} 天` : '課表尚未開始') + `（${isPlanDayManual()?'手動設定':'依日期'}，<a href="settings.html">修改</a>）。`;
 
   function dayTag(d){
     if(d===null || d===undefined) return '<span class="tag">補充</span>';

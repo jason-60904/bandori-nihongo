@@ -7,6 +7,7 @@
 - **用歌詞學文法**（`songs.html`）：10 首歌（MyGO!!!!! 4、Ave Mujica 3、Roselia 3），每首只引 1–2 句，拆成 N5–N4 文法，標上課表 Day，附小測驗、官方 YouTube 連結和完整歌詞連結。
 - **梗圖學日文**（`memes.html`）：看梗圖中文台詞選日文，或看日文選梗圖；60 句日常用語。答題時會跳答對／答錯反應梗圖（可以關掉）。
 - **進度**存在瀏覽器 localStorage（首頁可以看、可以清除）。
+- **設定與同步**（`settings.html`）：手動指定課表第幾天（可回到依日期自動計算）；匯出／匯入「同步碼」把進度搬到另一台裝置（JSON → deflate 壓縮 → base64url，附 QR code；匯入前會先預覽內容，確認後覆蓋本機進度）。
 
 ## 本機執行
 ```bash
@@ -34,11 +35,13 @@ python3 tests/e2e.py http://localhost:8000/bandori-nihongo/
 
 ## 檔案
 ```
-index.html  kana.html  songs.html  memes.html  about.html
+index.html  kana.html  songs.html  memes.html  settings.html  about.html
 css/style.css
 js/common.js        共用：課表日、localStorage、羅馬字⇄假名、反應梗圖
 js/kana-data.js     五十音、角色名字
 js/kana.js  js/songs-data.js  js/songs.js  js/memes-data.js  js/memes.js  js/home.js
+js/sync.js          同步碼匯出／匯入　js/settings.js  設定頁
+js/vendor/qrcode.js  QR code 產生器（qrcode-generator v1.4.4，MIT，授權見同資料夾 LICENSE-qrcode-generator.txt）
 img/memes/          精選梗圖 77 張（縮圖 WebP）
 tools/build_memes.py  從本機梗圖庫重新產生梗圖子集與 memes-data.js
 tests/e2e.py        無頭瀏覽器測試
