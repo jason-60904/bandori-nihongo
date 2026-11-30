@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>梗圖學日文｜バンドリ日本語</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">🎸 バンドリ日本語</a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="kana.html">假名測驗</a>
+    <a href="songs.html">歌詞文法</a>
+    <a href="memes.html">梗圖日文</a>
+    <a href="about.html">關於</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>梗圖學日文</h1>
+  <p class="muted">看 MyGO!!!!! / Ave Mujica 梗圖的中文台詞，選出意思一樣的日文。</p>
+  <p class="small muted">⚠️ 選項裡的日文是本站為初學者寫的「簡單日文說法」（N5 程度、日常會用的講法），<b>不是動畫裡的原台詞</b>。圖上的中文是木棉花字幕。</p>
+
+  <section class="panel" id="m-setup">
+    <div class="row chips">
+      <label><input type="radio" name="mode" value="img2ja" checked> 看梗圖 → 選日文</label>
+      <label><input type="radio" name="mode" value="ja2img"> 看日文 → 選梗圖</label>
+    </div>
+    <div class="row chips" style="margin-top:8px">
+      <label><input type="radio" name="mcount" value="10" checked> 10 題</label>
+      <label><input type="radio" name="mcount" value="20"> 20 題</label>
+      <label><input type="checkbox" id="m-kana"> 選項顯示讀音</label>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="primary" id="m-start">開始</button><span class="small muted" id="m-best"></span></div>
+  </section>
+
+  <section class="panel hidden" id="m-quiz">
+    <div class="row small">
+      <span class="stat">題目 <b id="m-num">0</b> / <b id="m-total">10</b></span>
+      <span class="stat">答對 <b id="m-ok">0</b></span>
+      <span class="stat">連對 <b id="m-streak">0</b></span>
+    </div>
+    <div class="question meme-q">
+      <div id="m-prompt"></div>
+      <div class="choices text" id="m-choices"></div>
+      <div class="feedback" id="m-feedback"></div>
+      <div id="m-explain" class="small"></div>
+      <div id="m-reaction"></div>
+      <div class="row" style="justify-content:center"><button class="primary hidden" id="m-next">下一題 →</button><button id="m-stop">結束</button></div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="m-result">
+    <h2>結果</h2>
+    <p id="m-summary" style="font-size:1.2rem"></p>
+    <div id="m-react-final"></div>
+    <div class="row"><button class="primary" id="m-again">再來一輪</button></div>
+  </section>
+
+  <details class="panel">
+    <summary>📒 全部台詞對照表（<span id="m-count"></span> 句）</summary>
+    <div id="m-list" class="grid cards" style="margin-top:10px"></div>
+  </details>
+</main>
+<footer class="site"><div class="wrap">
+  <p>非官方粉絲學習專案，與 Bushiroad、BanG Dream! 及相關公司無關。</p>
+  <p>梗圖截圖版權屬 BanG Dream! MyGO!!!!! / Ave Mujica 原作（台詞字幕：木棉花），圖片取自 <a href="https://github.com/serser322/ave-mujica-images" rel="noopener">serser322/ave-mujica-images</a>（<a href="https://ave-mujica-images.pages.dev/" rel="noopener">截圖搜尋器</a>），經縮圖。歌詞僅引用一兩句作文法解說，版權屬原作者；完整歌曲請至官方頻道收聽。詳見 <a href="about.html">關於</a>。</p>
+</div></footer>
+<script src="js/common.js"></script>
+<script src="js/memes-data.js"></script>
+<script src="js/memes.js"></script>
+</body>
+</html>

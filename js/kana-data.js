@@ -1,0 +1,47 @@
+/* 五十音資料：每一行 [平假名, 片假名, 羅馬字, (額外可接受的打字)] ；null = 空格 */
+window.KANA_ROWS = [
+  {id:'a',  label:'あ行', group:'basic', day:1, cells:[['あ','ア','a'],['い','イ','i'],['う','ウ','u'],['え','エ','e'],['お','オ','o']]},
+  {id:'ka', label:'か行', group:'basic', day:1, cells:[['か','カ','ka'],['き','キ','ki'],['く','ク','ku'],['け','ケ','ke'],['こ','コ','ko']]},
+  {id:'sa', label:'さ行', group:'basic', day:1, cells:[['さ','サ','sa'],['し','シ','shi'],['す','ス','su'],['せ','セ','se'],['そ','ソ','so']]},
+  {id:'ta', label:'た行', group:'basic', day:1, cells:[['た','タ','ta'],['ち','チ','chi'],['つ','ツ','tsu'],['て','テ','te'],['と','ト','to']]},
+  {id:'na', label:'な行', group:'basic', day:1, cells:[['な','ナ','na'],['に','ニ','ni'],['ぬ','ヌ','nu'],['ね','ネ','ne'],['の','ノ','no']]},
+  {id:'ha', label:'は行', group:'basic', day:2, cells:[['は','ハ','ha'],['ひ','ヒ','hi'],['ふ','フ','fu'],['へ','ヘ','he'],['ほ','ホ','ho']]},
+  {id:'ma', label:'ま行', group:'basic', day:2, cells:[['ま','マ','ma'],['み','ミ','mi'],['む','ム','mu'],['め','メ','me'],['も','モ','mo']]},
+  {id:'ya', label:'や行', group:'basic', day:2, cells:[['や','ヤ','ya'],null,['ゆ','ユ','yu'],null,['よ','ヨ','yo']]},
+  {id:'ra', label:'ら行', group:'basic', day:2, cells:[['ら','ラ','ra'],['り','リ','ri'],['る','ル','ru'],['れ','レ','re'],['ろ','ロ','ro']]},
+  {id:'wa', label:'わ行＋ん', group:'basic', day:2, cells:[['わ','ワ','wa'],null,['を','ヲ','wo',['o']],null,['ん','ン','n']]},
+  {id:'ga', label:'が行', group:'dakuten', day:2, cells:[['が','ガ','ga'],['ぎ','ギ','gi'],['ぐ','グ','gu'],['げ','ゲ','ge'],['ご','ゴ','go']]},
+  {id:'za', label:'ざ行', group:'dakuten', day:2, cells:[['ざ','ザ','za'],['じ','ジ','ji'],['ず','ズ','zu'],['ぜ','ゼ','ze'],['ぞ','ゾ','zo']]},
+  {id:'da', label:'だ行', group:'dakuten', day:2, cells:[['だ','ダ','da'],['ぢ','ヂ','ji',['di','zi']],['づ','ヅ','zu',['du']],['で','デ','de'],['ど','ド','do']]},
+  {id:'ba', label:'ば行', group:'dakuten', day:2, cells:[['ば','バ','ba'],['び','ビ','bi'],['ぶ','ブ','bu'],['べ','ベ','be'],['ぼ','ボ','bo']]},
+  {id:'pa', label:'ぱ行', group:'dakuten', day:2, cells:[['ぱ','パ','pa'],['ぴ','ピ','pi'],['ぷ','プ','pu'],['ぺ','ペ','pe'],['ぽ','ポ','po']]},
+  {id:'kya',label:'きゃ', group:'yoon', day:3, cells:[['きゃ','キャ','kya'],['きゅ','キュ','kyu'],['きょ','キョ','kyo']]},
+  {id:'sha',label:'しゃ', group:'yoon', day:3, cells:[['しゃ','シャ','sha'],['しゅ','シュ','shu'],['しょ','ショ','sho']]},
+  {id:'cha',label:'ちゃ', group:'yoon', day:3, cells:[['ちゃ','チャ','cha'],['ちゅ','チュ','chu'],['ちょ','チョ','cho']]},
+  {id:'nya',label:'にゃ', group:'yoon', day:3, cells:[['にゃ','ニャ','nya'],['にゅ','ニュ','nyu'],['にょ','ニョ','nyo']]},
+  {id:'hya',label:'ひゃ', group:'yoon', day:3, cells:[['ひゃ','ヒャ','hya'],['ひゅ','ヒュ','hyu'],['ひょ','ヒョ','hyo']]},
+  {id:'mya',label:'みゃ', group:'yoon', day:3, cells:[['みゃ','ミャ','mya'],['みゅ','ミュ','myu'],['みょ','ミョ','myo']]},
+  {id:'rya',label:'りゃ', group:'yoon', day:3, cells:[['りゃ','リャ','rya'],['りゅ','リュ','ryu'],['りょ','リョ','ryo']]},
+  {id:'gya',label:'ぎゃ', group:'yoon', day:3, cells:[['ぎゃ','ギャ','gya'],['ぎゅ','ギュ','gyu'],['ぎょ','ギョ','gyo']]},
+  {id:'ja', label:'じゃ', group:'yoon', day:3, cells:[['じゃ','ジャ','ja'],['じゅ','ジュ','ju'],['じょ','ジョ','jo']]},
+  {id:'bya',label:'びゃ', group:'yoon', day:3, cells:[['びゃ','ビャ','bya'],['びゅ','ビュ','byu'],['びょ','ビョ','byo']]},
+  {id:'pya',label:'ぴゃ', group:'yoon', day:3, cells:[['ぴゃ','ピャ','pya'],['ぴゅ','ピュ','pyu'],['ぴょ','ピョ','pyo']]}
+];
+/* BanG Dream! 角色名（平假名讀音）— 用來練習拼讀 */
+window.BAND_NAMES = [
+  {band:'MyGO!!!!!', cls:'mygo', name:'高松 燈', kana:'たかまつ ともり', romaji:'takamatsu tomori'},
+  {band:'MyGO!!!!!', cls:'mygo', name:'千早 愛音', kana:'ちはや あのん', romaji:'chihaya anon'},
+  {band:'MyGO!!!!!', cls:'mygo', name:'要 楽奈', kana:'かなめ らーな', romaji:'kaname raana'},
+  {band:'MyGO!!!!!', cls:'mygo', name:'長崎 そよ', kana:'ながさき そよ', romaji:'nagasaki soyo'},
+  {band:'MyGO!!!!!', cls:'mygo', name:'椎名 立希', kana:'しいな たき', romaji:'shiina taki'},
+  {band:'Ave Mujica', cls:'mujica', name:'豊川 祥子', kana:'とがわ さきこ', romaji:'togawa sakiko'},
+  {band:'Ave Mujica', cls:'mujica', name:'若葉 睦', kana:'わかば むつみ', romaji:'wakaba mutsumi'},
+  {band:'Ave Mujica', cls:'mujica', name:'三角 初華', kana:'みすみ ういか', romaji:'misumi uika'},
+  {band:'Ave Mujica', cls:'mujica', name:'八幡 海鈴', kana:'やはた うみり', romaji:'yahata umiri'},
+  {band:'Ave Mujica', cls:'mujica', name:'祐天寺 若麦', kana:'ゆうてんじ にゃむ', romaji:'yuutenji nyamu'},
+  {band:'Roselia', cls:'roselia', name:'湊 友希那', kana:'みなと ゆきな', romaji:'minato yukina'},
+  {band:'Roselia', cls:'roselia', name:'氷川 紗夜', kana:'ひかわ さよ', romaji:'hikawa sayo'},
+  {band:'Roselia', cls:'roselia', name:'今井 リサ', kana:'いまい リサ', romaji:'imai risa'},
+  {band:'Roselia', cls:'roselia', name:'宇田川 あこ', kana:'うだがわ あこ', romaji:'udagawa ako'},
+  {band:'Roselia', cls:'roselia', name:'白金 燐子', kana:'しろかね りんこ', romaji:'shirokane rinko'}
+];

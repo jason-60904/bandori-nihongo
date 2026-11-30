@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用歌詞學文法｜バンドリ日本語</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">🎸 バンドリ日本語</a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="kana.html">假名測驗</a>
+    <a href="songs.html">歌詞文法</a>
+    <a href="memes.html">梗圖日文</a>
+    <a href="about.html">關於</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>用歌詞學文法</h1>
+  <p class="muted">MyGO!!!!!、Ave Mujica、Roselia 的歌，每首只摘一兩句，拆解成 N5–N4 文法。標籤上的 <span class="tag learned">Day N</span> 是 30 天課表裡教這個文法的那天（綠＝已經教到、黃＝之後才教）。完整歌曲請點官方連結。</p>
+  <div class="panel">
+    <div class="row chips" id="filters">
+      <label><input type="radio" name="band" value="all" checked> 全部</label>
+      <label><input type="radio" name="band" value="MyGO!!!!!"> MyGO!!!!!</label>
+      <label><input type="radio" name="band" value="Ave Mujica"> Ave Mujica</label>
+      <label><input type="radio" name="band" value="Roselia"> Roselia</label>
+      <span class="muted small" id="song-progress"></span>
+    </div>
+    <p class="small muted" id="today-note"></p>
+  </div>
+  <div id="song-list"></div>
+</main>
+<footer class="site"><div class="wrap">
+  <p>非官方粉絲學習專案，與 Bushiroad、BanG Dream! 及相關公司無關。</p>
+  <p>梗圖截圖版權屬 BanG Dream! MyGO!!!!! / Ave Mujica 原作（台詞字幕：木棉花），圖片取自 <a href="https://github.com/serser322/ave-mujica-images" rel="noopener">serser322/ave-mujica-images</a>（<a href="https://ave-mujica-images.pages.dev/" rel="noopener">截圖搜尋器</a>），經縮圖。歌詞僅引用一兩句作文法解說，版權屬原作者；完整歌曲請至官方頻道收聽。詳見 <a href="about.html">關於</a>。</p>
+</div></footer>
+<script src="js/common.js"></script>
+<script src="js/memes-data.js"></script>
+<script src="js/songs-data.js"></script>
+<script src="js/songs.js"></script>
+</body>
+</html>

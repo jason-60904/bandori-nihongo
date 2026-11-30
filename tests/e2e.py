@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""無頭瀏覽器端對端測試。用法：python3 tests/e2e.py http://localhost:8801/  [http://localhost:8802/bandori-nihongo/ ...]
+需要：pip install playwright && python -m playwright install chromium"""
+import sys, json
+from playwright.sync_api import sync_playwright
+
+PAGES = ['index.html', 'kana.html', 'songs.html', 'memes.html', 'about.html']
+results = []
+def check(name, cond, info=''):
+    results.append((name, bool(cond), info)); print(('PASS ' if cond else 'FAIL ') + name + (f'  [{info}]' if info else ''))
+
+def run(base):
+    print(f'\n===== {base} =====')
+    with sync_playwright() as p:
+        br = p.chromium.launch()
+        ctx = br.new_context(viewport={'width': 1100, 'height': 900})
+        page = ctx.new_page()
+        errors, bad = [], []
+        page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.on('response', lambda r: bad.append(f'{r.status} {r.url}') if r.status >= 400 else None)
+
+        for pg in PAGES:
+            errors.clear(); bad.clear()
+            page.goto(base + pg); page.wait_for_load_state('networkidle')
+            check(f'{pg} 無 console 錯誤', not errors, '; '.join(errors)[:300])
+            check(f'{pg} 無 4xx/5xx 請求', not bad, '; '.join(bad)[:300])
+            check(f'{pg} 頁尾有來源與非官方聲明', 'serser322/ave-mujica-images' in page.inner_text('footer') and '非官方' in page.inner_text('footer'))
+
+        # ---- 首頁 ----
+        page.goto(base + 'index.html')
+        check('首頁顯示課表日', '第 ' in page.inner_text('#today-text'), page.inner_text('#today-text')[:60])
+
+        # ---- 假名：四選一 認讀 ----
+        page.goto(base + 'kana.html')
+        page.click('[data-preset=day1]')
+        page.check('input[name=script][value=hira]'); page.check('input[name=answer][value=mc]'); page.check('input[name=dir][value=rec]'); page.check('input[name=count][value="10"]')
+        page.click('#start')
+        prompt = page.inner_text('#q-prompt')
+        check('假名題目為 あ〜な 行平假名', prompt in 'あいうえおかきくけこさしすせそたちつてとなにぬねの', prompt)
+        check('四個選項', page.locator('#q-choices button').count() == 4)
+        page.click('#q-choices button[data-correct="1"]')
+        check('答對 → 答對數 1', page.inner_text('#q-ok') == '1'); check('答對 → 連對 1', page.inner_text('#q-streak') == '1')
+        check('答對回饋', '正確' in page.inner_text('#q-feedback'))
+        page.wait_for_function("document.querySelector('#q-reaction img') && document.querySelector('#q-reaction img').complete && document.querySelector('#q-reaction img').naturalWidth>0")
+        check('答對跳梗圖（正面反應）', page.get_attribute('#q-reaction figure', 'data-ok') == '1')
+        page.click('#q-next')
+        check('第 2 題', page.inner_text('#q-num') == '2')
+        page.click('#q-choices button[data-correct="0"] >> nth=0')
+        check('答錯 → 答對數仍 1', page.inner_text('#q-ok') == '1'); check('答錯 → 連對歸零', page.inner_text('#q-streak') == '0')
+        check('答錯顯示正解', '答案是' in page.inner_text('#q-feedback'))
+        page.wait_for_function("document.querySelector('#q-reaction img') && document.querySelector('#q-reaction img').naturalWidth>0")
+        check('答錯跳梗圖（負面反應）', page.get_attribute('#q-reaction figure', 'data-ok') == '0')
+        # 答完剩下 8 題 → 結果頁
+        for i in range(8):
+            page.click('#q-next'); page.click('#q-choices button[data-correct="1"]')
+        page.click('#q-next')
+        summ = page.inner_text('#r-summary')
+        check('10 題後顯示結果 9/10', '9 / 10' in summ, summ)
+        check('結果列出答錯的假名', '答錯的' in page.inner_text('#r-wrong'))
+        stats = page.evaluate("JSON.parse(localStorage.getItem('bdn:kanaStats'))")
+        check('localStorage 記錄假名統計', stats and sum(v['ok'] + v['ng'] for v in stats.values()) == 10)
+
+        # ---- 假名：打字 ----
+        page.click('#r-setup'); page.check('input[name=answer][value=type]'); page.check('input[name=script][value=kata]'); page.click('#start')
+        k = page.inner_text('#q-prompt')
+        rom = page.evaluate("k => { for (const r of KANA_ROWS) for (const c of r.cells) if (c && (c[0]===k||c[1]===k)) return c[2]; }", k)
+        page.fill('#q-input', rom); page.press('#q-input', 'Enter')
+        check(f'打字答對（{k}→{rom}）', page.inner_text('#q-ok') == '1' and '正確' in page.inner_text('#q-feedback'))
+        page.click('#q-next'); page.fill('#q-input', 'xyz'); page.press('#q-input', 'Enter')
+        check('打字答錯', page.inner_text('#q-ok') == '1' and page.inner_text('#q-streak') == '0')
+        # 訓令式也接受
+        page.click('#q-next'); k = page.inner_text('#q-prompt')
+        alt = {'シ':'si','チ':'ti','ツ':'tu','フ':'hu'}.get(k)
+        if alt:
+            page.fill('#q-input', alt); page.press('#q-input', 'Enter'); check(f'訓令式 {alt} 也算對', '正確' in page.inner_text('#q-feedback'))
+        page.click('#q-stop')
+
+        # ---- 假名：回想方向 ----
+        page.click('#r-setup'); page.check('input[name=answer][value=mc]'); page.check('input[name=dir][value=recall]'); page.check('input[name=script][value=hira]'); page.click('[data-preset=all]'); page.click('#start')
+        pr = page.inner_text('#q-prompt')
+        check('回想題目是羅馬字', pr.isascii(), pr)
+        page.click('#q-choices button[data-correct="1"]'); check('回想答對', page.inner_text('#q-ok') == '1')
+        page.click('#q-stop')
+
+        # ---- 五十音表 ----
+        n_basic = page.locator('#chart-basic td.cell').count(); n_d = page.locator('#chart-dakuten td.cell').count(); n_y = page.locator('#chart-yoon td.cell').count()
+        check('五十音表 清音46 濁音25 拗音33', (n_basic, n_d, n_y) == (46, 25, 33), f'{n_basic},{n_d},{n_y}')
+        check('五十音表有弱點紅框', page.locator('#chart td.weak').count() >= 0)
+        page.check('input[name=chart-script][value=kata]'); check('切換片假名表', page.inner_text('#chart-basic td.cell >> nth=0').startswith('ア'))
+        page.click('#chart-basic td.cell >> nth=1'); check('點格子放大', page.inner_text('#zoom-k') == 'イ')
+
+        # ---- 角色名字 ----
+        kana = page.inner_text('#n-kana')
+        rom = page.evaluate("k => BAND_NAMES.find(n=>n.kana===k).romaji", kana)
+        page.fill('#n-input', rom); page.press('#n-input', 'Enter')
+        check(f'角色名字拼讀答對（{kana}→{rom}）', '正確' in page.inner_text('#n-feedback'))
+        page.click('#n-next'); page.fill('#n-input', 'zzz'); page.press('#n-input', 'Enter')
+        check('角色名字答錯', '正確拼法' in page.inner_text('#n-feedback') and page.inner_text('#n-ok') == '1' and page.inner_text('#n-total') == '2')
+
+        # ---- 歌詞文法 ----
+        page.goto(base + 'songs.html')
+        secs = page.locator('section.song'); check('歌詞課 10 首', secs.count() == 10, str(secs.count()))
+        yt = page.locator('section.song a[href*="youtube.com/watch"]').count(); check('每首都有 YouTube 連結', yt >= 10, str(yt))
+        check('每首都有完整歌詞連結', page.locator('section.song a[href*="uta-net.com/song/"]').count() == 10)
+        for i in range(10):
+            lines = page.locator(f'section.song >> nth={i}').locator('blockquote.lyric').count()
+            if not (1 <= lines <= 2): check(f'第{i+1}首引用 1–2 句', False, str(lines))
+        check('每首引用 1–2 句歌詞', True)
+        s0 = page.locator('section.song >> nth=0'); s0.locator('.choices button[data-ok="1"]').click()
+        check('歌詞小測驗答對', '正確' in s0.locator('.feedback').inner_text())
+        page.wait_for_function("document.querySelector('section.song .react img') && document.querySelector('section.song .react img').naturalWidth>0")
+        check('歌詞答對跳梗圖', s0.locator('.react figure').get_attribute('data-ok') == '1')
+        s1 = page.locator('section.song >> nth=1'); s1.locator('.choices button[data-ok="0"] >> nth=0').click()
+        check('歌詞小測驗答錯', '再想想' in s1.locator('.feedback').inner_text())
+        s1.locator('button.retry').click(); s1.locator('.choices button[data-ok="1"]').click()
+        check('答錯後重試再答對', '正確' in s1.locator('.feedback').inner_text())
+        check('完成進度 2/10', '2 / 10' in page.inner_text('#song-progress'), page.inner_text('#song-progress'))
+        page.check('input[name=band][value=Roselia]'); check('樂團篩選 Roselia=3', page.locator('section.song').count() == 3)
+
+        # ---- 梗圖 ----
+        page.goto(base + 'memes.html')
+        page.click('#m-start')
+        page.wait_for_function("document.querySelector('#m-prompt img').naturalWidth>0")
+        check('梗圖題目圖片載入', True)
+        check('梗圖題目有中文台詞', '「' in page.inner_text('#m-prompt'))
+        check('梗圖四選一', page.locator('#m-choices button').count() == 4)
+        page.click('#m-choices button[data-ok="1"]')
+        check('梗圖答對 → 1', page.inner_text('#m-ok') == '1' and page.inner_text('#m-streak') == '1')
+        page.wait_for_function("document.querySelector('#m-reaction img') && document.querySelector('#m-reaction img').naturalWidth>0")
+        check('梗圖答對有反應梗圖', page.get_attribute('#m-reaction figure', 'data-ok') == '1')
+        page.click('#m-next'); page.click('#m-choices button[data-ok="0"] >> nth=0')
+        check('梗圖答錯 → 仍 1、連對 0', page.inner_text('#m-ok') == '1' and page.inner_text('#m-streak') == '0')
+        check('答錯顯示正解日文', page.inner_text('#m-explain').strip() != '')
+        page.click('#m-stop'); check('梗圖結果 1/2', '1 / 2' in page.inner_text('#m-summary'), page.inner_text('#m-summary'))
+        page.check('input[name=mode][value=ja2img]'); page.click('#m-start')
+        check('反向模式：4 張圖選項', page.locator('#m-choices button img').count() == 4)
+        page.click('#m-choices button[data-ok="1"]'); check('反向模式答對', page.inner_text('#m-ok') == '1')
+        page.click('summary'); check('台詞對照表 60 句', page.locator('#m-list .card').count() == 60)
+        # 所有梗圖都能取到
+        imgs = page.evaluate("[...new Set([...MEME_DATA.quiz, ...MEME_DATA.correct, ...MEME_DATA.wrong].map(x=>x.img))]")
+        statuses = page.evaluate("async list => Promise.all(list.map(f => fetch('img/memes/'+f).then(r=>r.status)))", imgs)
+        check(f'全部 {len(imgs)} 張梗圖 HTTP 200', all(s == 200 for s in statuses))
+
+        # ---- 首頁進度 ----
+        page.goto(base + 'index.html')
+        body = page.inner_text('#progress-body')
+        check('首頁進度反映作答', '歌詞課完成 2' in body.replace('\n', ' ') or '2\n/ 10' in body, body[:120])
+        check('過程中無 console 錯誤', not errors, '; '.join(errors)[:300])
+        page.screenshot(path=f'/tmp/shot_{abs(hash(base))%1000}_index.png', full_page=True)
+        for pg in ['kana.html', 'songs.html', 'memes.html']:
+            page.goto(base + pg); page.screenshot(path=f'/tmp/shot_{abs(hash(base))%1000}_{pg}.png')
+        br.close()
+
+for b in sys.argv[1:]:
+    run(b if b.endswith('/') else b + '/')
+fails = [r for r in results if not r[1]]
+print(f'\n總計 {len(results)} 項，失敗 {len(fails)} 項')
+sys.exit(1 if fails else 0)

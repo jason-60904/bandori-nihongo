@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>假名測驗＋五十音表｜バンドリ日本語</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">🎸 バンドリ日本語</a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="kana.html">假名測驗</a>
+    <a href="songs.html">歌詞文法</a>
+    <a href="memes.html">梗圖日文</a>
+    <a href="about.html">關於</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>平假名・片假名測驗</h1>
+  <p class="muted">選文字、選要練的行，開始作答。答錯的假名會記成「弱點」，五十音表上會用紅框標出來。</p>
+
+  <section class="panel" id="setup">
+    <fieldset><legend>文字</legend>
+      <div class="row chips">
+        <label><input type="radio" name="script" value="hira" checked> 平假名 ひらがな</label>
+        <label><input type="radio" name="script" value="kata"> 片假名 カタカナ</label>
+        <label><input type="radio" name="script" value="mix"> 混合</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>要練習的行</legend>
+      <div class="row small" style="margin-bottom:6px">
+        <button type="button" data-preset="day1">課表 Day 1（あ〜な）</button>
+        <button type="button" data-preset="day2">Day 2（は〜ん＋濁音）</button>
+        <button type="button" data-preset="day3">Day 3（拗音）</button>
+        <button type="button" data-preset="basic">全部清音</button>
+        <button type="button" data-preset="all">全選</button>
+        <button type="button" data-preset="none">清除</button>
+      </div>
+      <div class="small muted">清音</div><div class="row chips" id="rows-basic"></div>
+      <div class="small muted" style="margin-top:6px">濁音・半濁音</div><div class="row chips" id="rows-dakuten"></div>
+      <div class="small muted" style="margin-top:6px">拗音</div><div class="row chips" id="rows-yoon"></div>
+    </fieldset>
+    <div class="grid cards">
+      <fieldset><legend>作答方式</legend>
+        <div class="chips row">
+          <label><input type="radio" name="answer" value="mc" checked> 四選一</label>
+          <label><input type="radio" name="answer" value="type"> 打羅馬字</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>方向</legend>
+        <div class="chips row">
+          <label><input type="radio" name="dir" value="rec" checked> 認讀 あ→a</label>
+          <label><input type="radio" name="dir" value="recall"> 回想 a→あ</label>
+        </div>
+        <div class="small muted" id="dir-note"></div>
+      </fieldset>
+      <fieldset><legend>題數</legend>
+        <div class="chips row">
+          <label><input type="radio" name="count" value="10" checked> 10</label>
+          <label><input type="radio" name="count" value="20"> 20</label>
+          <label><input type="radio" name="count" value="30"> 30</label>
+          <label><input type="radio" name="count" value="0"> 無限</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="row chips" style="margin-top:8px">
+      <label><input type="checkbox" id="opt-weak" checked> 弱點假名多出幾次</label>
+      <label><input type="checkbox" id="opt-meme" checked> 答題後跳梗圖</label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="primary" id="start">開始測驗</button>
+      <span class="small muted" id="setup-msg"></span>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="quiz">
+    <div class="row small">
+      <span class="stat">題目 <b id="q-num">0</b><span id="q-total"></span></span>
+      <span class="stat">答對 <b id="q-ok">0</b></span>
+      <span class="stat">連對 <b id="q-streak">0</b></span>
+      <span class="stat">最高連對 <b id="q-best">0</b></span>
+    </div>
+    <div class="question">
+      <div class="prompt" id="q-prompt"></div>
+      <div class="choices" id="q-choices"></div>
+      <form id="q-form" class="hidden" autocomplete="off">
+        <input type="text" id="q-input" placeholder="輸入羅馬字，Enter 送出" autocapitalize="off" spellcheck="false">
+        <button class="primary" type="submit">送出</button>
+      </form>
+      <div class="feedback" id="q-feedback"></div>
+      <div id="q-reaction"></div>
+      <div class="row" style="justify-content:center">
+        <button id="q-next" class="primary hidden">下一題 →</button>
+        <button id="q-stop">結束</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="result">
+    <h2>結果</h2>
+    <p id="r-summary" style="font-size:1.2rem"></p>
+    <div id="r-wrong"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="r-retry-wrong">只練答錯的</button>
+      <button id="r-again">同設定再來一次</button>
+      <button id="r-setup">回設定</button>
+    </div>
+  </section>
+
+  <section class="panel" id="chart">
+    <h2>五十音表</h2>
+    <div class="row chips" style="margin-bottom:8px">
+      <label><input type="radio" name="chart-script" value="hira" checked> 平假名</label>
+      <label><input type="radio" name="chart-script" value="kata"> 片假名</label>
+      <span class="small muted">點格子可以放大看；紅框＝你常錯的。</span>
+    </div>
+    <div id="chart-zoom" class="question hidden"><div class="prompt" id="zoom-k"></div><div class="muted" id="zoom-r"></div></div>
+    <h3 class="small muted">清音</h3><div class="chart-wrap"><table class="chart" id="chart-basic"></table></div>
+    <h3 class="small muted">濁音・半濁音（右上加兩點 ゛ 或圈 ゜）</h3><div class="chart-wrap"><table class="chart" id="chart-dakuten"></table></div>
+    <h3 class="small muted">拗音（い段＋小 ゃ ゅ ょ）</h3><div class="chart-wrap"><table class="chart" id="chart-yoon"></table></div>
+    <p class="small muted">易混：さ／ち、ぬ／め、ね／れ／わ、る／ろ、は／ほ；片假名 シ／ツ、ソ／ン、ク／ワ。</p>
+  </section>
+
+  <section class="panel" id="names">
+    <h2>🎤 角色名字拼讀挑戰</h2>
+    <p class="muted small">MyGO!!!!!、Ave Mujica、Roselia 成員的名字用假名寫出來，請打出羅馬字（例：たかまつ → takamatsu；長音「ー」打成母音，如 らーな → raana）。</p>
+    <div class="question">
+      <div class="small muted" id="n-band"></div>
+      <div class="prompt" id="n-kana" style="font-size:2.6rem"></div>
+      <form id="n-form" autocomplete="off">
+        <input type="text" id="n-input" placeholder="羅馬字" autocapitalize="off" spellcheck="false">
+        <button class="primary" type="submit">送出</button>
+      </form>
+      <div class="feedback" id="n-feedback"></div>
+      <div class="row" style="justify-content:center"><button id="n-next">換一位</button><span class="stat">答對 <b id="n-ok">0</b> / <b id="n-total">0</b></span></div>
+    </div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>非官方粉絲學習專案，與 Bushiroad、BanG Dream! 及相關公司無關。</p>
+  <p>梗圖截圖版權屬 BanG Dream! MyGO!!!!! / Ave Mujica 原作（台詞字幕：木棉花），圖片取自 <a href="https://github.com/serser322/ave-mujica-images" rel="noopener">serser322/ave-mujica-images</a>（<a href="https://ave-mujica-images.pages.dev/" rel="noopener">截圖搜尋器</a>），經縮圖。歌詞僅引用一兩句作文法解說，版權屬原作者；完整歌曲請至官方頻道收聽。詳見 <a href="about.html">關於</a>。</p>
+</div></footer>
+<script src="js/common.js"></script>
+<script src="js/memes-data.js"></script>
+<script src="js/kana-data.js"></script>
+<script src="js/kana.js"></script>
+</body>
+</html>
