@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>設定與同步｜バンドリ日本語</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">🎸 バンドリ日本語</a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="kana.html">假名測驗</a>
+    <a href="songs.html">歌詞文法</a>
+    <a href="memes.html">梗圖日文</a>
+    <a href="settings.html">設定</a>
+    <a href="about.html">關於</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>設定與同步</h1>
+
+  <section class="panel" id="plan-day">
+    <h2 style="margin-top:0">📅 課表日</h2>
+    <p id="pd-status"></p>
+    <p class="small muted">預設依日期自動計算（Day 1 = 2026-11-29）。進度落後或超前時，可以手動指定現在上到第幾天；首頁建議、假名預設、歌詞與梗圖的「已教到」標籤都會跟著改。</p>
+    <div class="row">
+      <label>第 <input type="number" id="pd-input" min="1" max="30" step="1" style="width:5em;font-size:1.1rem;padding:6px;border-radius:8px;border:1px solid #433b63;background:#110f18;color:var(--text);text-align:center"> 天</label>
+      <button class="primary" id="pd-set">設定</button>
+      <button id="pd-auto">回到自動（依日期）</button>
+    </div>
+    <div class="feedback" id="pd-msg"></div>
+  </section>
+
+  <section class="panel" id="sync-export-panel">
+    <h2 style="margin-top:0">📤 匯出同步碼</h2>
+    <p class="small muted">把這台裝置的進度（課表日設定、假名統計與弱點、歌詞課完成、梗圖最佳成績、各項設定）打包成一段文字。到另一台裝置的這一頁貼上就能還原。進度只存在瀏覽器裡，不會上傳到任何地方。</p>
+    <div class="row"><button class="primary" id="sync-export">產生同步碼</button><button id="sync-copy" disabled>複製</button><span class="small muted" id="sync-export-msg"></span></div>
+    <textarea id="sync-code" readonly rows="4" style="width:100%;margin-top:8px;font-family:monospace;font-size:.85rem;background:#110f18;color:var(--text);border:1px solid #433b63;border-radius:8px;padding:8px" placeholder="按「產生同步碼」"></textarea>
+    <div id="sync-qr" style="margin-top:8px"></div>
+  </section>
+
+  <section class="panel" id="sync-import-panel">
+    <h2 style="margin-top:0">📥 匯入同步碼</h2>
+    <p class="small muted">貼上同步碼 → 先檢查內容 → 確認後<b>覆蓋</b>這台裝置目前的進度（原本的進度會被取代）。</p>
+    <textarea id="sync-input" rows="4" style="width:100%;font-family:monospace;font-size:.85rem;background:#110f18;color:var(--text);border:1px solid #433b63;border-radius:8px;padding:8px" placeholder="在這裡貼上以 BDN1 開頭的同步碼"></textarea>
+    <div class="row" style="margin-top:8px"><button class="primary" id="sync-check">檢查同步碼</button></div>
+    <div class="feedback ng" id="sync-error"></div>
+    <div id="sync-preview" class="hidden">
+      <p>這段同步碼包含：</p>
+      <ul id="sync-preview-list"></ul>
+      <p class="small" style="color:var(--gold)">⚠️ 確認後會清除這台裝置目前的進度，換成上面的內容。</p>
+      <div class="row"><button class="primary" id="sync-confirm">確認覆蓋匯入</button><button id="sync-cancel">取消</button></div>
+    </div>
+    <div class="feedback ok" id="sync-done"></div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>非官方粉絲學習專案，與 Bushiroad、BanG Dream! 及相關公司無關。</p>
+  <p>梗圖截圖版權屬 BanG Dream! MyGO!!!!! / Ave Mujica 原作（台詞字幕：木棉花），圖片取自 <a href="https://github.com/serser322/ave-mujica-images" rel="noopener">serser322/ave-mujica-images</a>（<a href="https://ave-mujica-images.pages.dev/" rel="noopener">截圖搜尋器</a>），經縮圖。歌詞僅引用一兩句作文法解說，版權屬原作者；完整歌曲請至官方頻道收聽。詳見 <a href="about.html">關於</a>。</p>
+</div></footer>
+<script src="js/common.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

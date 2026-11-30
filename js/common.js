@@ -4,11 +4,26 @@
   const PLAN_START = new Date(2026, 10, 29); // 2026-11-29 = Day 1（本機時間）
   const NS = 'bdn:';
 
-  function planDay(now){
+  // 依日期自動計算的課表日
+  function autoPlanDay(now){
     now = now || new Date();
     const d0 = new Date(PLAN_START.getFullYear(), PLAN_START.getMonth(), PLAN_START.getDate());
     const d1 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     return Math.floor((d1 - d0) / 86400000) + 1;
+  }
+  const PLAN_LEN = 30;
+  function planDayOverride(){
+    const v = store.get('planDayOverride', null);
+    return (Number.isInteger(v) && v >= 1 && v <= PLAN_LEN) ? v : null;
+  }
+  // 目前課表日：有手動設定就用手動，否則依日期
+  function planDay(now){ const o = planDayOverride(); return o !== null ? o : autoPlanDay(now); }
+  function isPlanDayManual(){ return planDayOverride() !== null; }
+  function setPlanDay(n){
+    if(n === null || n === undefined){ try{ localStorage.removeItem(NS+'planDayOverride'); }catch(e){} return true; }
+    n = Number(n);
+    if(!Number.isInteger(n) || n < 1 || n > PLAN_LEN) return false;
+    store.set('planDayOverride', n); return true;
   }
   const store = {
     get(k, def){ try{ const v = localStorage.getItem(NS+k); return v === null ? def : JSON.parse(v); }catch(e){ return def; } },
@@ -90,5 +105,5 @@
   }
   document.addEventListener('DOMContentLoaded', markNav);
 
-  window.BDN = { PLAN_START, planDay, store, shuffle, pick, esc, toHira, normKana, romajiToKana, romajiMatches, reaction };
+  window.BDN = { PLAN_START, PLAN_LEN, planDay, autoPlanDay, isPlanDayManual, setPlanDay, store, shuffle, pick, esc, toHira, normKana, romajiToKana, romajiMatches, reaction };
 })();

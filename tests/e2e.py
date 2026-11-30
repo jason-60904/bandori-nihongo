@@ -4,7 +4,7 @@
 import sys, json
 from playwright.sync_api import sync_playwright
 
-PAGES = ['index.html', 'kana.html', 'songs.html', 'memes.html', 'about.html']
+PAGES = ['index.html', 'kana.html', 'songs.html', 'memes.html', 'settings.html', 'about.html']
 results = []
 def check(name, cond, info=''):
     results.append((name, bool(cond), info)); print(('PASS ' if cond else 'FAIL ') + name + (f'  [{info}]' if info else ''))
@@ -14,6 +14,8 @@ def run(base):
     with sync_playwright() as p:
         br = p.chromium.launch()
         ctx = br.new_context(viewport={'width': 1100, 'height': 900})
+        try: ctx.grant_permissions(['clipboard-read', 'clipboard-write'])
+        except Exception: pass
         page = ctx.new_page()
         errors, bad = [], []
         page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
@@ -146,9 +148,66 @@ def run(base):
         page.goto(base + 'index.html')
         body = page.inner_text('#progress-body')
         check('首頁進度反映作答', '歌詞課完成 2' in body.replace('\n', ' ') or '2\n/ 10' in body, body[:120])
+
+        # ---- 課表日手動設定 ----
+        errors.clear()
+        auto_day = page.evaluate('BDN.autoPlanDay()')
+        page.goto(base + 'settings.html')
+        page.fill('#pd-input', '99'); page.click('#pd-set')
+        check('課表日輸入 99 顯示錯誤', '1～30' in page.inner_text('#pd-msg'))
+        page.fill('#pd-input', '10'); page.click('#pd-set')
+        check('設定課表日 10', '第 10 天' in page.inner_text('#pd-status') and '手動' in page.inner_text('#pd-status'), page.inner_text('#pd-status'))
+        page.goto(base + 'index.html')
+        tt = page.inner_text('#today-text')
+        check('首頁顯示手動第 10 天', '第 10 天' in tt and '手動設定' in tt, tt[:80])
+        check('首頁依 Day 10 列出已教到的歌', page.locator('#today-links a[href^="songs.html#song-"]').count() > 0)
+        page.goto(base + 'kana.html'); check('假名頁提示第 10 天', '第 10 天' in page.inner_text('#plan-hint'), page.inner_text('#plan-hint'))
+        page.goto(base + 'songs.html')
+        check('歌詞頁顯示第 10 天', '第 10 天' in page.inner_text('#today-note'))
+        learned10 = page.locator('.tag.learned').count()
+        page.goto(base + 'settings.html'); page.click('#pd-auto')
+        check('回到自動', f'第 {auto_day} 天' in page.inner_text('#pd-status') and '自動' in page.inner_text('#pd-status'), page.inner_text('#pd-status'))
+        check('localStorage 已移除手動設定', page.evaluate("localStorage.getItem('bdn:planDayOverride')") is None)
+        page.goto(base + 'index.html')
+        tt = page.inner_text('#today-text'); check(f'首頁回到自動第 {auto_day} 天', f'第 {auto_day} 天' in tt and '依日期' in tt, tt[:80])
+        page.goto(base + 'songs.html'); check('歌詞已教到標籤隨課表日改變', page.locator('.tag.learned').count() < learned10, f'{page.locator(".tag.learned").count()} < {learned10}')
+
+        # ---- 同步碼：匯出 → 清空 → 匯入 ----
+        page.goto(base + 'settings.html')
+        page.fill('#pd-input', '7'); page.click('#pd-set')
+        before = page.evaluate('JSON.stringify(BDNSync.collect())')
+        bj = json.loads(before)
+        check('匯出前有進度資料', all(k in bj for k in ['planDayOverride', 'kanaStats', 'songsDone', 'memeBest', 'kanaSettings']), ','.join(bj))
+        page.click('#sync-export')
+        page.wait_for_function("document.querySelector('#sync-code').value.length > 0")
+        code = page.input_value('#sync-code')
+        check('同步碼以 BDN1 開頭', code.startswith('BDN1'), code[:20] + f'… 長度 {len(code)}')
+        check('有 QR code', page.locator('#sync-qr img').count() == 1)
+        page.click('#sync-copy')
+        page.evaluate('localStorage.clear()')
+        page.goto(base + 'index.html')
+        check('清空後首頁進度歸零', '歌詞課完成 0' in page.inner_text('#progress-body').replace('\n', ' '))
+        page.goto(base + 'settings.html')
+        # 錯誤輸入
+        for bad, label in [('hello world', '亂碼'), (code[:-12], '截斷的碼'), ('BDN1z.AAAA', '壞的壓縮資料'), ('BDN9z.abc', '未知版本'), ('', '空白')]:
+            page.fill('#sync-input', bad); page.click('#sync-check'); page.wait_for_function("document.querySelector('#sync-error').textContent || !document.querySelector('#sync-preview').classList.contains('hidden')")
+            err = page.inner_text('#sync-error')
+            check(f'無效同步碼（{label}）顯示錯誤', err.startswith('❌') and page.locator('#sync-preview').is_hidden(), err[:60])
+        check('無效碼不改動 localStorage', page.evaluate('localStorage.length') == 0)
+        page.fill('#sync-input', code); page.click('#sync-check'); page.wait_for_function("document.querySelector('#sync-error').textContent || !document.querySelector('#sync-preview').classList.contains('hidden')")
+        prev = page.inner_text('#sync-preview')
+        check('匯入前預覽內容', page.locator('#sync-preview').is_visible() and '第 7 天' in prev and '歌詞課完成：2 首' in prev, prev.replace('\n', ' / ')[:200])
+        page.click('#sync-cancel'); check('取消不匯入', page.evaluate('localStorage.length') == 0)
+        page.click('#sync-check'); page.wait_for_function("document.querySelector('#sync-error').textContent || !document.querySelector('#sync-preview').classList.contains('hidden')"); page.click('#sync-confirm')
+        check('匯入完成訊息', '匯入完成' in page.inner_text('#sync-done'))
+        after = page.evaluate('JSON.stringify(BDNSync.collect())')
+        check('匯入後進度與匯出前完全相同', json.loads(after) == bj)
+        page.goto(base + 'index.html')
+        check('首頁顯示還原的第 7 天', '第 7 天' in page.inner_text('#today-text'))
+        check('首頁顯示還原的歌詞進度', '歌詞課完成 2' in page.inner_text('#progress-body').replace('\n', ' '))
         check('過程中無 console 錯誤', not errors, '; '.join(errors)[:300])
         page.screenshot(path=f'/tmp/shot_{abs(hash(base))%1000}_index.png', full_page=True)
-        for pg in ['kana.html', 'songs.html', 'memes.html']:
+        for pg in ['kana.html', 'songs.html', 'memes.html', 'settings.html']:
             page.goto(base + pg); page.screenshot(path=f'/tmp/shot_{abs(hash(base))%1000}_{pg}.png')
         br.close()
 
