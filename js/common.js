@@ -25,8 +25,22 @@
     if(!Number.isInteger(n) || n < 1 || n > PLAN_LEN) return false;
     store.set('planDayOverride', n); return true;
   }
+  const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const isNat = v => Number.isInteger(v) && v >= 0;
+  const VALID = {
+    kanaSettings:   v => isObj(v) && Array.isArray(v.rows) && v.rows.every(r => typeof r === 'string'),
+    kanaStats:      v => isObj(v) && Object.values(v).every(x => isObj(x) && isNat(x.ok) && isNat(x.ng)),
+    kanaBestStreak: isNat,
+    kanaAnswered:   isNat,
+    kanaHistory:    v => Array.isArray(v),
+    songsDone:      v => isObj(v),
+    memeBest:       v => isObj(v) && Object.values(v).every(isNat),
+    memeStats:      v => isObj(v) && Object.values(v).every(x => isObj(x) && isNat(x.ok) && isNat(x.ng)),
+    memeReactions:  v => typeof v === 'boolean'
+  };
   const store = {
-    get(k, def){ try{ const v = localStorage.getItem(NS+k); return v === null ? def : JSON.parse(v); }catch(e){ return def; } },
+    // 讀出的值若不符合 VALID 裡該鍵的格式（被手動改壞、舊版殘留），一律退回預設值，避免頁面因型別錯誤而當掉
+    get(k, def){ try{ const v = localStorage.getItem(NS+k); if(v === null) return def; const x = JSON.parse(v); return (!VALID[k] || VALID[k](x)) ? x : def; }catch(e){ return def; } },
     set(k, v){ try{ localStorage.setItem(NS+k, JSON.stringify(v)); }catch(e){} },
     clearAll(){ try{ Object.keys(localStorage).filter(k=>k.startsWith(NS)).forEach(k=>localStorage.removeItem(k)); }catch(e){} }
   };

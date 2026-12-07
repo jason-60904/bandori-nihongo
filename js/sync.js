@@ -61,9 +61,11 @@
     if(!isObj(obj) || obj.v !== 1 || !isObj(obj.d)) throw new Error('同步碼格式不正確。');
     const data = {}, skipped = [];
     for(const [k, v] of Object.entries(obj.d)){
-      if(KEYS[k] && KEYS[k](v)) data[k] = v; else skipped.push(k);
+      // 只認自己的鍵：避免 __proto__／constructor／toString 這類繼承來的名稱被當成合法鍵
+      if(Object.prototype.hasOwnProperty.call(KEYS, k) && KEYS[k](v)) data[k] = v; else skipped.push(k);
     }
-    return {data, skipped, time: Number.isFinite(obj.t) ? new Date(obj.t) : null};
+    const time = Number.isFinite(obj.t) ? new Date(obj.t) : null;
+    return {data, skipped, time: time && !isNaN(time) ? time : null};
   }
   function summarize(d){
     const lines = [];
