@@ -1,0 +1,16 @@
+/* 第二批功能（更多歌、角色名練習）用的樣式；放獨立檔，避免改動共用的 style.css */
+:root{ --popipa:#e8467c; --afterglow:#d64545; --pasupare:#3fb9a8; --hhw:#e5a823; --ras:#a02c2c; --morfonica:#4a8fdb; }
+.band-popipa{border-left:6px solid var(--popipa)} .band-afterglow{border-left:6px solid var(--afterglow)} .band-pasupare{border-left:6px solid var(--pasupare)}
+.band-hhw{border-left:6px solid var(--hhw)} .band-ras{border-left:6px solid var(--ras)} .band-morfonica{border-left:6px solid var(--morfonica)}
+.question .prompt.name{font-size:2.8rem;overflow-wrap:anywhere}
+.question .prompt.name .sub{display:block;font-size:1rem;color:var(--muted);font-family:inherit}
+#names-table-wrap{overflow-x:auto}
+table.names{width:100%;border-collapse:collapse;font-size:.95rem}
+table.names th,table.names td{padding:6px 8px;border-bottom:1px solid #302a46;text-align:left;vertical-align:top}
+table.names th{color:var(--muted);font-weight:normal}
+table.names tr.weak td:first-child{outline:2px solid var(--ng);outline-offset:-2px}
+.filters.chips{gap:6px}
+@media (max-width:560px){
+  .question .prompt.name{font-size:2rem}
+  input[type=text]{font-size:1.2rem}
+}

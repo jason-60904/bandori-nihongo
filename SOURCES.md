@@ -32,6 +32,53 @@
 ### 沒收錄的歌
 本次所有挑出的候選句都查證成功，沒有因無法查證而刪掉的句子。為了控制份量（每團 3–4 首），以下查過但這版沒做：Ave Mujica「KiLLKiSS」（歌詞多為抽象意象與英文，不適合 N5–N4）、Roselia「Neo-Aspect」。
 
+## 第二批歌曲（2026-12-07 新增 22 首，共 32 首）
+
+查證日期：2026-12-07（台北時間）。方法與第一批相同：每一句引用的歌詞，都用程式把 **來源 A**（歌ネット uta-net.com 歌曲頁）與 **來源 B**（Lyrical Nonsense 歌曲頁；該站已改名 UtaTime，舊網址會自動轉址）逐行比對，**字元完全相同（含全形空白斷句）才收錄**，共 31 句、全部相符。
+官方影片連結用 YouTube oEmbed 確認上傳者與標題；上傳者是 バンドリちゃんねる☆／各樂團官方頻道的優先，沒有完整官方影片時用 YouTube 自動產生的「- Topic」官方發行音源頻道。
+作詞者取自歌ネット頁面。每首只引 1–2 句；中文翻譯、文法解說、小測驗為本站自寫。
+
+| 樂團 | 曲名 | 引用句 | 來源 A | 來源 B | 官方影音（oEmbed 確認的上傳者） |
+|---|---|---|---|---|---|
+| Poppin'Party | キズナミュージック♪ | 歌が教えてくれるよ | https://www.uta-net.com/song/260294/ （作詞：中村航） | https://www.lyrical-nonsense.com/global/lyrics/poppin-party/kizuna-music/ | https://www.youtube.com/watch?v=EekwZFw-vgo — バンドリちゃんねる☆（@bang_dream_official）「【公式ライブ映像】Poppin'Party「キズナミュージック♪」」 |
+| Poppin'Party | 私の心はチョココロネ | 私の心はチョココロネ／一口かじればあふれちゃう！ | https://www.uta-net.com/song/247771/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/poppin-party/watashi-no-kokoro-wa-choco-cornet/ | https://www.youtube.com/watch?v=ZnaBCQTeHYI — Poppin'Party - Topic（自動產生的官方發行音源頻道） |
+| Poppin'Party | Returns | いつでも帰れる　場所があるから | https://www.uta-net.com/song/267341/ （作詞：中村航） | https://www.lyrical-nonsense.com/global/lyrics/poppin-party/returns/ | https://www.youtube.com/watch?v=zWKV5yudE18 — Poppin'Party - Topic |
+| Poppin'Party | キラキラスター！ | だけどもう大丈夫　心重ねてみよう | https://www.uta-net.com/song/286957/ （作詞：中村航） | https://www.lyrical-nonsense.com/global/lyrics/poppin-party/kirakira-star/ | https://www.youtube.com/watch?v=idH2KGN0C4A — Poppin'Party - Topic |
+| Afterglow | いつも通りのBrand new days | 同じ景色のはずなのに／何故か少し　眩しく見えるんだ | https://www.uta-net.com/song/282762/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/afterglow/itsumo-doori-no-brand-new-days/ | https://www.youtube.com/watch?v=Ku2GV2VkQcA — Afterglow - Topic |
+| Afterglow | Start as Usual | みんなと一緒に生きていきたいんだ | https://www.uta-net.com/song/375898/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/afterglow/start-as-usual/ | https://www.youtube.com/watch?v=W5gvFsEkXBU — バンドリちゃんねる☆（@bang_dream_official）「【Official Music Video】Afterglow「Start as Usual」」 |
+| Pastel＊Palettes | しゅわりん☆どり～みん | きみの目　見ていると | https://www.uta-net.com/song/232564/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/pastel-palettes/shuwarin-dreamin/ | https://www.youtube.com/watch?v=EF9905QrXQY — バンドリちゃんねる☆（@bang_dream_official）「Pastel＊Palettes『しゅわりん☆どり〜みん』Music Video」 |
+| Hello, Happy World! | ないすみちゅっ！ | ずっとそばにいるから安心してね | https://www.uta-net.com/song/304779/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/hello-happy-world/nice-to-meet-you/ | https://www.youtube.com/watch?v=ByAniAhEdhk — Hello, happy world! - Topic |
+| Roselia | FIRE BIRD | どうか怖がらないで／貴方を連れて行きたいんだ | https://www.uta-net.com/song/270945/ （作詞：上松範康(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/roselia/fire-bird/ | https://www.youtube.com/watch?v=59kPRviWjAo — バンドリちゃんねる☆（@bang_dream_official）「【公式ライブ映像】Roselia「FIRE BIRD」…」 |
+| Roselia | Ringing Bloom | 今ならば向き合える気がしたの | https://www.uta-net.com/song/270944/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/roselia/ringing-bloom/ | https://www.youtube.com/watch?v=_mLJ9QHTnA0 — バンドリちゃんねる☆（@bang_dream_official）「【公式ライブ映像】Roselia「Ringing Bloom」」 |
+| Roselia | BRAVE JEWEL | 諦めないと叫んでみて | https://www.uta-net.com/song/260296/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/roselia/brave-jewel/ | https://www.youtube.com/watch?v=lq_YHdwbxrg — バンドリちゃんねる☆（@bang_dream_official）「【公式】Roselia「BRAVE JEWEL」ライブFull映像…」 |
+| RAISE A SUILEN | EXIST | 何人たりとも邪魔はさせない／命は、己は　…奪わせない | https://www.uta-net.com/song/301218/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/raise-a-suilen/exist/ | https://www.youtube.com/watch?v=F6eybrrEe1Y — バンドリちゃんねる☆（@bang_dream_official）「【RAISE A SUILENタイアップ】TVアニメ『擾乱 THE PRINCESS OF SNOW AND BLOOD』オープニング映像」 |
+| Morfonica | Daylight -デイライト- | 夢を見るのは　やめたくない／まだ何も掴めてないけど | https://www.uta-net.com/song/285791/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/morfonica/daylight/ | https://www.youtube.com/watch?v=F-M6zSvATTc — バンドリちゃんねる☆（@bang_dream_official）「【MV】Morfonica「Daylight -デイライト- 」【公式】」 |
+| Morfonica | Color of Us | 倒れても立ち上がるよ　高らかに | https://www.uta-net.com/song/378702/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/morfonica/color-of-us/ | https://www.youtube.com/watch?v=7VD32D1CYxg — バンドリちゃんねる☆（@bang_dream_official）「Morfonica「Color of Us」（TVアニメ「カードファイト!! ヴァンガード Divinez」ED映像）」 |
+| MyGO!!!!! | 栞 | 誰にも叱られはしないから／僕は　僕の味方でいようよ | https://www.uta-net.com/song/341504/ （作詞：織田あすか(Elements Garden)） | https://www.lyrical-nonsense.com/global/lyrics/mygo/shiori/ | https://www.youtube.com/watch?v=wuUZjdiUCj0 — MyGO!!!!!（@bang_dream_mygo）「【Official Music Video】栞」 |
+| MyGO!!!!! | 影色舞 | 照明一切を消しちゃって／もうなにもかも　忘れて | https://www.uta-net.com/song/328826/ （作詞：藤原優樹(SUPA LOVE)） | https://www.lyrical-nonsense.com/global/lyrics/mygo/silhouette-dance/ | https://www.youtube.com/watch?v=iFIXi6zzCls — MyGO!!!!!（@bang_dream_mygo）「【Official Music Video】影色舞」 |
+| MyGO!!!!! | 潜在表明 | 見失わないように　抱きしめている | https://www.uta-net.com/song/331000/ （作詞：藤原優樹(SUPA LOVE)） | https://www.lyrical-nonsense.com/global/lyrics/mygo/senzai-hyoumei/ | https://www.youtube.com/watch?v=bkUqxpb_vYY — MyGO!!!!!（@bang_dream_mygo）「【Official Music Video】潜在表明」 |
+| MyGO!!!!! | 壱雫空 | もしこの雨が上がっても／僕は見つめていたいんだよ | https://www.uta-net.com/song/341505/ （作詞：藤原優樹(SUPA LOVE)） | https://www.lyrical-nonsense.com/global/lyrics/mygo/hitoshizuku/ | https://www.youtube.com/watch?v=_CraJ8654Bg — バンドリちゃんねる☆（@bang_dream_official）「「壱雫空」（アニメ「BanG Dream! It's MyGO!!!!!」オープニング映像）」 |
+| MyGO!!!!! | 回層浮 | ここには僕と僕しかいない／思い切り叫んでみる | https://www.uta-net.com/song/353677/ （作詞：藤原優樹(SUPA LOVE)） | https://www.lyrical-nonsense.com/global/lyrics/mygo/kaisou/ | https://www.youtube.com/watch?v=k5u1nueXES8 — MyGO!!!!!（@bang_dream_mygo）「【Official Music Video】回層浮」 |
+| Ave Mujica | 碧い瞳の中に | そうね　知っているわ | https://www.uta-net.com/song/394417/ （作詞：Diggy-MO'） | https://www.lyrical-nonsense.com/global/lyrics/ave-mujica/aoi-hitomi-no-naka-ni/ | https://www.youtube.com/watch?v=kVMuEQ3uXWc — Ave Mujica - Topic |
+| Ave Mujica | 'S/' The Way | 心を乱さないで　ねぇ　ロゼ | https://www.uta-net.com/song/384628/ （作詞：Diggy-MO'） | https://www.lyrical-nonsense.com/global/lyrics/ave-mujica/s-the-way/ | https://www.youtube.com/watch?v=p6ptNdglySk — Ave Mujica（@bang_dream_AveMujica）「‘S/’ The Way (Official Music Video)」 |
+| Ave Mujica | 天球(そら)のMúsica | ゆこう　明日へと | https://www.uta-net.com/song/372658/ （作詞：Diggy-MO'） | https://www.lyrical-nonsense.com/global/lyrics/ave-mujica/sora-no-musica/ | https://www.youtube.com/watch?v=2Bo-ULStqLo — Ave Mujica（@bang_dream_AveMujica）「天球(そら)のMúsica (Official Music Video)」 |
+
+### 第二批沒收錄的歌
+- Ave Mujica「Sophie」「Masquerade Rhapsody Request」：兩個來源都找得到，但看過後沒有適合 N5–N4 的短句（以抽象意象和英文為主），不收。Ave Mujica 其他曲子（KiLLKiSS 以外）沒有逐首檢查。
+- 「Poppin'Party Yuuki Limit!」「Afterglow That's why I'm here.」「Pastel＊Palettes トリドリ＊パレット」「Hello, Happy World! えがお･シング･あ･ソング」「Morfonica Kyou mo Merry go rounD」：用 Lyrical Nonsense 上的曲名去搜尋歌ネット，沒有搜到相符歌曲頁（可能是符號寫法不同），**沒有完成兩個來源比對，所以跳過**。
+- Ave Mujica 的「素晴らしき世界 でも どこにもない場所」「神の名を」：只試過 Lyrical Nonsense 上的羅馬字曲名去搜尋歌ネット，沒有找到，沒有用日文曲名再試，**未查證，跳過**。
+- 「Afterglow 燦々」（じん作詞）查證成功，但文法太偏文語，沒做成課。
+
+## 角色名
+
+- **漢字名**：BanG Dream! 官方網站各樂團頁（https://bang-dream.com/artist/poppinparty/ 、afterglow、pastel-palettes、roselia、hello-happy-world、morfonica、raise-a-suilen、mygo、avemujica；2026-12-07 讀取）。
+- **英文（羅馬字）名**：同一個官方網站的藝人總覽頁 https://bang-dream.com/artist/ （名 姓，有長音符號，例如 Sāya Yamabuki、Tōko Kirigaya、Rāna Kaname、Nyamu Yūtenji）。
+- **假名讀音**：日文維基百科「BanG Dream!の登場人物」（https://ja.wikipedia.org/wiki/BanG_Dream!の登場人物 ）的「戸山 香澄（とやま かすみ）」格式。
+- **互相比對**：把維基百科的假名用程式轉成 Hepburn 羅馬字，再和官方網站的英文名比對（忽略長音符號、大小寫與順序）。45 位中 38 位完全一致；其餘 7 位是預期內的寫法差異，逐一人工確認：青葉モカ（官方寫 Moca，Hepburn 為 moka）、若宮イヴ（官方 Eve，假名ヴ＝ivu）、ミッシェル（官方 Michelle）、RAISE A SUILEN 的 5 位成員（官方網站只用藝名 LAYER／LOCK／MASKING／PAREO／CHU²，片假名為レイヤ／ロック／マスキング／パレオ／チュチュ）。這 7 位的官方英文名與假名都收進可接受答案。
+- 三角 初華：維基百科該段同一行寫了「ういか／みすみ ういか」，採「みすみ ういか」，與官方英文 Uika Misumi 一致。
+- 範圍：9 個樂團、45 位（Poppin'Party、Afterglow、Pastel＊Palettes、Roselia、Hello, Happy World!、Morfonica、RAISE A SUILEN、MyGO!!!!!、Ave Mujica 各 5 位；ハロー、ハッピーワールド！的第 5 位是ミッシェル，官方網站就是這樣列）。官方網站上較新的 Ikka Dumb Rock!、Millsage、夢限大みゅーたいぷ 沒收（沒有核對讀音），所以也不在題庫。
+- 注意：舊的 `kana.html` 底部「角色名字拼讀挑戰」（`js/kana-data.js`）裡「祐天寺 若麦」是錯的，官方寫法是「祐天寺 にゃむ」；新的 `names.html` 用正確資料。
+
 ## 梗圖
 
 - 來源：本機梗圖庫 `/workspace/n4-study/memes`，整包自開源專案 [serser322/ave-mujica-images](https://github.com/serser322/ave-mujica-images)（main @ a9d916d）／[ave-mujica-images.pages.dev](https://ave-mujica-images.pages.dev/)。

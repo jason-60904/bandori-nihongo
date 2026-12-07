@@ -102,9 +102,9 @@ def run(base):
 
         # ---- 歌詞文法 ----
         page.goto(base + 'songs.html')
-        secs = page.locator('section.song'); check('歌詞課 10 首', secs.count() == 10, str(secs.count()))
+        NSONGS = page.evaluate('SONGS.length'); secs = page.locator('section.song'); check(f'歌詞課 {NSONGS} 首（資料與畫面一致、至少 10 首）', secs.count() == NSONGS and NSONGS >= 10, str(secs.count()))
         yt = page.locator('section.song a[href*="youtube.com/watch"]').count(); check('每首都有 YouTube 連結', yt >= 10, str(yt))
-        check('每首都有完整歌詞連結', page.locator('section.song a[href*="uta-net.com/song/"]').count() == 10)
+        check('每首都有完整歌詞連結', page.locator('section.song a[href*="uta-net.com/song/"]').count() == NSONGS)
         for i in range(10):
             lines = page.locator(f'section.song >> nth={i}').locator('blockquote.lyric').count()
             if not (1 <= lines <= 2): check(f'第{i+1}首引用 1–2 句', False, str(lines))
@@ -117,8 +117,8 @@ def run(base):
         check('歌詞小測驗答錯', '再想想' in s1.locator('.feedback').inner_text())
         s1.locator('button.retry').click(); s1.locator('.choices button[data-ok="1"]').click()
         check('答錯後重試再答對', '正確' in s1.locator('.feedback').inner_text())
-        check('完成進度 2/10', '2 / 10' in page.inner_text('#song-progress'), page.inner_text('#song-progress'))
-        page.check('input[name=band][value=Roselia]'); check('樂團篩選 Roselia=3', page.locator('section.song').count() == 3)
+        check(f'完成進度 2/{NSONGS}', f'2 / {NSONGS}' in page.inner_text('#song-progress'), page.inner_text('#song-progress'))
+        page.check('input[name=band][value=Roselia]'); NROS = page.evaluate("SONGS.filter(s=>s.band==='Roselia').length"); check(f'樂團篩選 Roselia={NROS}', page.locator('section.song').count() == NROS and NROS >= 3)
 
         # ---- 梗圖 ----
         page.goto(base + 'memes.html')
