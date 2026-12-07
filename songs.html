@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>用歌詞學文法｜バンドリ日本語</title>
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/more.css">
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -13,6 +14,7 @@
     <a href="index.html">首頁</a>
     <a href="kana.html">假名測驗</a>
     <a href="songs.html">歌詞文法</a>
+    <a href="names.html">角色名</a>
     <a href="memes.html">梗圖日文</a>
     <a href="settings.html">設定</a>
     <a href="about.html">關於</a>
@@ -20,13 +22,19 @@
 </div></header>
 <main class="wrap">
   <h1>用歌詞學文法</h1>
-  <p class="muted">MyGO!!!!!、Ave Mujica、Roselia 的歌，每首只摘一兩句，拆解成 N5–N4 文法。標籤上的 <span class="tag learned">Day N</span> 是 30 天課表裡教這個文法的那天（綠＝已經教到、黃＝之後才教）。完整歌曲請點官方連結。</p>
+  <p class="muted">MyGO!!!!!、Ave Mujica、Roselia、Poppin'Party、Afterglow、Pastel＊Palettes、Hello, Happy World!、RAISE A SUILEN、Morfonica 的歌，每首只摘一兩句，拆解成 N5–N4 文法。標籤上的 <span class="tag learned">Day N</span> 是 30 天課表裡教這個文法的那天（綠＝已經教到、黃＝之後才教）。完整歌曲請點官方連結。</p>
   <div class="panel">
     <div class="row chips" id="filters">
       <label><input type="radio" name="band" value="all" checked> 全部</label>
       <label><input type="radio" name="band" value="MyGO!!!!!"> MyGO!!!!!</label>
       <label><input type="radio" name="band" value="Ave Mujica"> Ave Mujica</label>
       <label><input type="radio" name="band" value="Roselia"> Roselia</label>
+      <label><input type="radio" name="band" value="Poppin'Party"> Poppin'Party</label>
+      <label><input type="radio" name="band" value="Afterglow"> Afterglow</label>
+      <label><input type="radio" name="band" value="Pastel＊Palettes"> Pastel＊Palettes</label>
+      <label><input type="radio" name="band" value="Hello, Happy World!"> Hello, Happy World!</label>
+      <label><input type="radio" name="band" value="RAISE A SUILEN"> RAISE A SUILEN</label>
+      <label><input type="radio" name="band" value="Morfonica"> Morfonica</label>
       <span class="muted small" id="song-progress"></span>
     </div>
     <p class="small muted" id="today-note"></p>
@@ -40,6 +48,7 @@
 <script src="js/common.js"></script>
 <script src="js/memes-data.js"></script>
 <script src="js/songs-data.js"></script>
+<script src="js/songs-data-extra.js"></script>
 <script src="js/songs.js"></script>
 </body>
 </html>

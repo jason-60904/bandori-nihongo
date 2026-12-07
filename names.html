@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色名羅馬拼音練習｜バンドリ日本語</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/more.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html">🎸 バンドリ日本語</a>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="kana.html">假名測驗</a>
+    <a href="songs.html">歌詞文法</a>
+    <a href="names.html">角色名</a>
+    <a href="memes.html">梗圖日文</a>
+    <a href="settings.html">設定</a>
+    <a href="about.html">關於</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <h1>角色名羅馬拼音練習</h1>
+  <p class="muted">BanG Dream! 九個樂團共 <span id="char-total"></span> 位角色。畫面出現漢字名（或假名讀音），請用<b>羅馬字</b>打出來。比對很寬鬆：大小寫、空格、連字號都不拘；<code>shi/si</code>、<code>tsu/tu</code>、長音 <code>ou/oo/o/ō</code>、<code>uu/u/ū</code>、<code>n/n'</code> 都算對；「姓 名」或「名 姓」都可以（例：<code>Toyama Kasumi</code>、<code>kasumi toyama</code>）。答錯的角色會記成弱點，也會跟著同步碼帶到別的裝置。</p>
+
+  <section class="panel" id="setup">
+    <fieldset><legend>樂團</legend>
+      <div class="row small" style="margin-bottom:6px">
+        <button type="button" data-preset="all">全選</button>
+        <button type="button" data-preset="three">MyGO!!!!!／Ave Mujica／Roselia</button>
+        <button type="button" data-preset="none">清除</button>
+      </div>
+      <div class="row chips" id="band-list"></div>
+    </fieldset>
+    <div class="grid cards">
+      <fieldset><legend>題目顯示</legend>
+        <div class="chips row">
+          <label><input type="radio" name="show" value="kanji" checked> 漢字名</label>
+          <label><input type="radio" name="show" value="kana"> 假名讀音</label>
+          <label><input type="radio" name="show" value="mix"> 隨機</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>題數</legend>
+        <div class="chips row">
+          <label><input type="radio" name="count" value="10" checked> 10</label>
+          <label><input type="radio" name="count" value="20"> 20</label>
+          <label><input type="radio" name="count" value="30"> 30</label>
+          <label><input type="radio" name="count" value="0"> 無限</label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="row chips" style="margin-top:8px">
+      <label><input type="checkbox" id="opt-weak" checked> 常錯的角色多出幾次</label>
+      <label><input type="checkbox" id="opt-meme" checked> 答題後跳梗圖</label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="primary" id="start">開始測驗</button>
+      <span class="small muted" id="setup-msg"></span>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="quiz">
+    <div class="row small">
+      <span class="stat">題目 <b id="q-num">0</b><span id="q-total"></span></span>
+      <span class="stat">答對 <b id="q-ok">0</b></span>
+      <span class="stat">連對 <b id="q-streak">0</b></span>
+      <span class="stat">最高連對 <b id="q-best">0</b></span>
+    </div>
+    <div class="question">
+      <div class="small muted" id="q-band"></div>
+      <div class="prompt name" id="q-prompt"></div>
+      <form id="q-form" autocomplete="off">
+        <input type="text" id="q-input" aria-label="羅馬字答案" placeholder="輸入羅馬字，Enter 送出" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="primary" type="submit">送出</button>
+      </form>
+      <div class="feedback" id="q-feedback"></div>
+      <div id="q-reaction"></div>
+      <div class="row" style="justify-content:center">
+        <button id="q-next" class="hidden">下一題 →</button>
+        <button id="q-stop">結束</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="result">
+    <h2>結果</h2>
+    <p id="r-summary" style="font-size:1.2rem"></p>
+    <div id="r-wrong"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="primary" id="r-retry-wrong">只練答錯的</button>
+      <button id="r-again">同設定再來一次</button>
+      <button id="r-setup">回設定</button>
+    </div>
+  </section>
+
+  <section class="panel" id="weak-panel">
+    <h2 style="margin-top:0">常錯的角色</h2>
+    <div id="weak-body"></div>
+  </section>
+
+  <section class="panel" id="roster">
+    <h2 style="margin-top:0">角色一覽（漢字／讀音／羅馬字）</h2>
+    <p class="small muted">羅馬字用官方網站的寫法（日文順序：姓 名）。紅框＝你常錯的。RAISE A SUILEN 成員在官方網站上用的是片假名藝名，所以漢字欄和假名欄相同。</p>
+    <div id="names-table-wrap"><table class="names" id="names-table"><thead><tr><th>角色</th><th>讀音</th><th>羅馬字</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer class="site"><div class="wrap">
+  <p>非官方粉絲學習專案，與 Bushiroad、BanG Dream! 及相關公司無關。</p>
+  <p>角色名取自 <a href="https://bang-dream.com/artist/" rel="noopener">BanG Dream! 官方網站</a>，讀音參考<a href="https://ja.wikipedia.org/wiki/BanG_Dream!の登場人物" rel="noopener">日文維基百科</a>，兩者互相比對（見 SOURCES.md）。梗圖截圖版權屬 BanG Dream! MyGO!!!!! / Ave Mujica 原作（台詞字幕：木棉花），圖片取自 <a href="https://github.com/serser322/ave-mujica-images" rel="noopener">serser322/ave-mujica-images</a>，經縮圖。詳見 <a href="about.html">關於</a>。</p>
+</div></footer>
+<script src="js/common.js"></script>
+<script src="js/memes-data.js"></script>
+<script src="js/names-match.js"></script>
+<script src="js/names-data.js"></script>
+<script src="js/names-quiz.js"></script>
+</body>
+</html>

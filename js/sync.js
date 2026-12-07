@@ -15,7 +15,11 @@
     songsDone:       v => isObj(v) && Object.values(v).every(x => x === true),
     memeBest:        v => isObj(v) && Object.values(v).every(isNat),
     memeStats:       v => isObj(v) && Object.values(v).every(x => isObj(x) && isNat(x.ok) && isNat(x.ng)),
-    memeReactions:   v => typeof v === 'boolean'
+    memeReactions:   v => typeof v === 'boolean',
+    nameSettings:    v => isObj(v) && Array.isArray(v.bands) && v.bands.every(b => typeof b === 'string'),
+    nameStats:       v => isObj(v) && Object.values(v).every(x => isObj(x) && isNat(x.ok) && isNat(x.ng)),
+    nameBestStreak:  isNat,
+    nameAnswered:    isNat
   };
   const PREFIX = 'BDN1';
   const canZip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
@@ -73,6 +77,9 @@
     const ks = d.kanaStats || {};
     const weak = Object.entries(ks).filter(([k,v]) => v.ng > 0).map(([k]) => k);
     lines.push(`假名：作答 ${d.kanaAnswered || 0} 題、最高連對 ${d.kanaBestStreak || 0}、記錄 ${Object.keys(ks).length} 個假名（弱點 ${weak.length} 個${weak.length ? '：' + weak.slice(0, 10).join(' ') + (weak.length > 10 ? '…' : '') : ''}）`);
+    const ns = d.nameStats || {};
+    const nweak = Object.entries(ns).filter(([k,v]) => v.ng > 0).length;
+    lines.push(`角色名：作答 ${d.nameAnswered || 0} 題、最高連對 ${d.nameBestStreak || 0}、記錄 ${Object.keys(ns).length} 位角色（弱點 ${nweak} 位）`);
     lines.push(`歌詞課完成：${Object.keys(d.songsDone || {}).length} 首`);
     const mb = d.memeBest || {};
     lines.push(`梗圖最佳：${Object.keys(mb).length ? Object.entries(mb).map(([k,v]) => `${k === 'img2ja' ? '梗圖→日文' : '日文→梗圖'} ${v}`).join('、') : '無'}`);
