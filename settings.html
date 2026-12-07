@@ -37,14 +37,14 @@
     <h2 style="margin-top:0">📤 匯出同步碼</h2>
     <p class="small muted">把這台裝置的進度（課表日設定、假名統計與弱點、歌詞課完成、梗圖最佳成績、各項設定）打包成一段文字。到另一台裝置的這一頁貼上就能還原。進度只存在瀏覽器裡，不會上傳到任何地方。</p>
     <div class="row"><button class="primary" id="sync-export">產生同步碼</button><button id="sync-copy" disabled>複製</button><span class="small muted" id="sync-export-msg"></span></div>
-    <textarea id="sync-code" readonly rows="4" style="width:100%;margin-top:8px;font-family:monospace;font-size:.85rem;background:#110f18;color:var(--text);border:1px solid #433b63;border-radius:8px;padding:8px" placeholder="按「產生同步碼」"></textarea>
+    <textarea id="sync-code" aria-label="你的同步碼" readonly rows="4" style="width:100%;margin-top:8px;font-family:monospace;font-size:.85rem;background:#110f18;color:var(--text);border:1px solid #433b63;border-radius:8px;padding:8px" placeholder="按「產生同步碼」"></textarea>
     <div id="sync-qr" style="margin-top:8px"></div>
   </section>
 
   <section class="panel" id="sync-import-panel">
     <h2 style="margin-top:0">📥 匯入同步碼</h2>
     <p class="small muted">貼上同步碼 → 先檢查內容 → 確認後<b>覆蓋</b>這台裝置目前的進度（原本的進度會被取代）。</p>
-    <textarea id="sync-input" rows="4" style="width:100%;font-family:monospace;font-size:.85rem;background:#110f18;color:var(--text);border:1px solid #433b63;border-radius:8px;padding:8px" placeholder="在這裡貼上以 BDN1 開頭的同步碼"></textarea>
+    <textarea id="sync-input" aria-label="貼上要匯入的同步碼" rows="4" style="width:100%;font-family:monospace;font-size:.85rem;background:#110f18;color:var(--text);border:1px solid #433b63;border-radius:8px;padding:8px" placeholder="在這裡貼上以 BDN1 開頭的同步碼"></textarea>
     <div class="row" style="margin-top:8px"><button class="primary" id="sync-check">檢查同步碼</button></div>
     <div class="feedback ng" id="sync-error"></div>
     <div id="sync-preview" class="hidden">

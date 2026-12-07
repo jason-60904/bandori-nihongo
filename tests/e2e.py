@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """無頭瀏覽器端對端測試。用法：python3 tests/e2e.py http://localhost:8801/  [http://localhost:8802/bandori-nihongo/ ...]
 需要：pip install playwright && python -m playwright install chromium"""
-import sys, json
+import sys, json, base64
 from playwright.sync_api import sync_playwright
 
 PAGES = ['index.html', 'kana.html', 'songs.html', 'memes.html', 'settings.html', 'about.html']
@@ -209,6 +209,66 @@ def run(base):
         page.screenshot(path=f'/tmp/shot_{abs(hash(base))%1000}_index.png', full_page=True)
         for pg in ['kana.html', 'songs.html', 'memes.html', 'settings.html']:
             page.goto(base + pg); page.screenshot(path=f'/tmp/shot_{abs(hash(base))%1000}_{pg}.png')
+
+        # ---- QA 補測：壞掉的 localStorage、異常同步碼、基本無障礙、手機尺寸 ----
+        KEYS = ['kanaSettings', 'kanaStats', 'kanaBestStreak', 'kanaAnswered', 'kanaHistory', 'songsDone', 'memeBest', 'memeStats', 'memeReactions']
+        BADVALS = ['null', '5', '"abc"', '[]', '{}', 'true', '{"あ":null}', '{"rows":"x"}', '{bad json']
+        crashes = []
+        pe = []
+        page.on('pageerror', lambda e: pe.append(str(e)[:80]))
+        page.goto(base + 'index.html')
+        for k in KEYS:
+            for v in BADVALS:
+                for pg in ['index.html', 'kana.html', 'songs.html', 'memes.html']:
+                    page.evaluate('([k, v]) => { localStorage.clear(); localStorage.setItem("bdn:" + k, v) }', [k, v])
+                    pe.clear(); page.goto(base + pg)
+                    if pg == 'kana.html':
+                        try:
+                            page.click('[data-preset=day1]'); page.click('#start'); page.click('#q-choices button'); page.click('#q-stop')
+                        except Exception as e: pe.append('操作失敗 ' + str(e)[:60])
+                    if pg == 'memes.html':
+                        try:
+                            page.click('#m-start'); page.click('#m-choices button'); page.click('#m-stop')
+                        except Exception as e: pe.append('操作失敗 ' + str(e)[:60])
+                    if pe: crashes.append(f'{k}={v} @{pg}: {pe[0]}')
+        check('壞掉／型別錯誤的 localStorage 不會讓頁面或測驗當掉（9 鍵 × 9 值 × 4 頁）', not crashes, '; '.join(crashes[:3]))
+        page.evaluate('localStorage.clear()')
+
+        def b64u(b): return base64.urlsafe_b64encode(b).decode().rstrip('=')
+        def jcode(o): return 'BDN1j.' + b64u(json.dumps(o).encode())
+        page.goto(base + 'settings.html')
+        for label, c, want in [
+            ('__proto__ 鍵', 'BDN1j.' + b64u(b'{"v":1,"d":{"__proto__":{"a":1}}}'), '預覽'),
+            ('constructor／toString 鍵', jcode({'v': 1, 'd': {'constructor': 1, 'toString': 2}}), '略過'),
+            ('時間戳超出範圍', jcode({'v': 1, 't': 1e20, 'd': {}}), '預覽'),
+        ]:
+            page.goto(base + 'settings.html'); page.fill('#sync-input', c); page.click('#sync-check')
+            page.wait_for_function("document.querySelector('#sync-error').textContent || !document.querySelector('#sync-preview').classList.contains('hidden')")
+            err, prev = page.inner_text('#sync-error'), page.inner_text('#sync-preview')
+            ok = (not err) and 'Invalid Date' not in prev and (want != '略過' or ('constructor' in prev and 'toString' in prev))
+            if ok and label.startswith('constructor'):
+                page.click('#sync-confirm'); ok = not any(k.startswith('bdn:constructor') or k.startswith('bdn:toString') for k in page.evaluate('Object.keys(localStorage)'))
+            check(f'同步碼異常：{label}', ok, (err or prev)[:80].replace('\n', ' '))
+        page.goto(base + 'settings.html')
+        for label, c in [('只有前綴', 'BDN1z.'), ('非 base64', 'BDN1z.!!!!'), ('JSON 不是物件', jcode([])), ('d 不是物件', jcode({'v': 1, 'd': []}))]:
+            page.fill('#sync-input', c); page.click('#sync-check')
+            page.wait_for_function("document.querySelector('#sync-error').textContent || !document.querySelector('#sync-preview').classList.contains('hidden')")
+            check(f'同步碼異常：{label} → 顯示中文錯誤', page.inner_text('#sync-error').startswith('❌') and page.locator('#sync-preview').is_hidden(), page.inner_text('#sync-error')[:50])
+
+        for pg in PAGES:
+            page.goto(base + pg)
+            nolabel = page.evaluate("""() => [...document.querySelectorAll('input,select,textarea')].filter(e => e.type !== 'hidden' && !(e.labels && e.labels.length) && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby')).map(e => e.id || e.name)""")
+            noalt = page.evaluate("[...document.images].filter(i => !i.hasAttribute('alt')).length")
+            check(f'{pg} 所有輸入欄都有標籤、圖片都有 alt', not nolabel and noalt == 0, f'{nolabel} noalt={noalt}')
+        mctx = br.new_context(viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True); mp = mctx.new_page()
+        mp.on('pageerror', lambda e: errors.append(str(e)))
+        over = []
+        for pg in PAGES:
+            mp.goto(base + pg); mp.wait_for_load_state('networkidle')
+            w = mp.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+            if w > 0: over.append(f'{pg}+{w}px')
+        check('手機尺寸 375×812：所有頁面無橫向捲動', not over, ', '.join(over))
+        mctx.close()
         br.close()
 
 for b in sys.argv[1:]:
