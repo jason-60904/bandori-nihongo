@@ -38,7 +38,7 @@ window.BAND_NAMES = [
   {band:'Ave Mujica', cls:'mujica', name:'若葉 睦', kana:'わかば むつみ', romaji:'wakaba mutsumi'},
   {band:'Ave Mujica', cls:'mujica', name:'三角 初華', kana:'みすみ ういか', romaji:'misumi uika'},
   {band:'Ave Mujica', cls:'mujica', name:'八幡 海鈴', kana:'やはた うみり', romaji:'yahata umiri'},
-  {band:'Ave Mujica', cls:'mujica', name:'祐天寺 若麦', kana:'ゆうてんじ にゃむ', romaji:'yuutenji nyamu'},
+  {band:'Ave Mujica', cls:'mujica', name:'祐天寺 にゃむ', kana:'ゆうてんじ にゃむ', romaji:'yuutenji nyamu'},
   {band:'Roselia', cls:'roselia', name:'湊 友希那', kana:'みなと ゆきな', romaji:'minato yukina'},
   {band:'Roselia', cls:'roselia', name:'氷川 紗夜', kana:'ひかわ さよ', romaji:'hikawa sayo'},
   {band:'Roselia', cls:'roselia', name:'今井 リサ', kana:'いまい リサ', romaji:'imai risa'},
